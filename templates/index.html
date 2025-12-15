@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Scoring App</title>
+</head>
+<body>
+
+    <h1>Credit Scoring System</h1>
+
+    <form method="POST">
+        <label>Age:</label><br>
+        <input type="number" name="age" required><br><br>
+
+        <label>Monthly Income:</label><br>
+        <input type="number" name="income" required><br><br>
+
+        <label>Loan Amount:</label><br>
+        <input type="number" name="loan" required><br><br>
+
+        <button type="submit">Check Credit Risk</button>
+    </form>
+
+    {% if age is not none %}
+    <h3>Entered Details</h3>
+    <ul>
+        <li><strong>Age:</strong> {{ age }}</li>
+        <li><strong>Monthly Income:</strong> ₹{{ income }}</li>
+        <li><strong>Loan Amount:</strong> ₹{{ loan }}</li>
+    </ul>
+    {% endif %}
+
+
+    {% if result %}
+        <h2>{{ result }}</h2>
+    {% endif %}
+
+</body>
+</html>
